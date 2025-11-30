@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Hearts - Pet Adoption</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d50c4',
+                        secondary: '#1325cf',
+                        accent: '#FFB703',
+                        dark: '#023047',
+                        light: '#FB8500',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        .hero-pattern {
+            background-image: url('img/cut-bg-cat.avif');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pet-card {
+            transition: transform 0.3s ease;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-gray-800 shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center">
+                        <i class="fas fa-paw text-2xl text-primary mr-2"></i>
+                        <span class="text-xl font-bold text-dark dark:text-white">Paws & Hearts</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Home</a>
+                    <a href="pets.html"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Browse Pets</a>
+                    <a href="quiz.html"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Quiz</a>
+                    <a href="donate.php"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Donate</a>
+                    <button id="theme-toggle"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-dark dark:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Home</a>
+                <a href="pets.html"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Browse
+                    Pets</a>
+                <a href="quiz.html"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Quiz</a>
+                <a href="donate.php"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Donate</a>
+                <button id="theme-toggle-mobile"
+                    class="block w-full text-left px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                    Toggle Theme
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen">
+        <div class="absolute inset-0">
+            <img src="img/cute-bg.jpg" alt="Happy pets" class="w-full h-full object-cover">
+            <!-- <div class="absolute inset-0 bg-gradient-to-r from-dark/80 to-transparent"></div> -->
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl font-bold text-white mb-6">Find Your Perfect Pet Companion</h1>
+                <p class="text-xl text-gray-200 mb-8">Discover the joy of pet adoption and make a difference in an
+                    animal's life.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="pets.html"
+                        class="bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 text-center">
+                        Browse Pets
+                        <i class="fas fa-paw ml-2"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Adopt Section -->
+    <section class="py-16 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark dark:text-white">Why Adopt?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card p-6 rounded-lg bg-gray-50 dark:bg-gray-700 text-center">
+                    <div class="feature-icon text-4xl text-primary mb-4">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-dark dark:text-white">Save a Life</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Give a second chance to pets in need of a loving home.
+                    </p>
+                </div>
+                <div class="feature-card p-6 rounded-lg bg-gray-50 dark:bg-gray-700 text-center">
+                    <div class="feature-icon text-4xl text-primary mb-4">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-dark dark:text-white">Find Your Match</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Our pets are carefully matched to fit your lifestyle.
+                    </p>
+                </div>
+                <div class="feature-card p-6 rounded-lg bg-gray-50 dark:bg-gray-700 text-center">
+                    <div class="feature-icon text-4xl text-primary mb-4">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-dark dark:text-white">Support Our Mission</h3>
+                    <p class="text-gray-600 dark:text-gray-300">Help us continue our work in animal welfare.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Pets Section -->
+    <section class="py-16 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-dark dark:text-white">Featured Pets</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pet Card 1 -->
+                <div class="pet-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                        alt="Max" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-dark dark:text-white">Max</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-2">2 years old • Labrador Mix</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Friendly, energetic, loves to play fetch</p>
+                        <a href="pet-details.php?id=1"
+                            class="bg-primary hover:bg-secondary text-white font-bold py-2 px-4 rounded-full transition duration-300 inline-block">
+                            Meet Max
+                        </a>
+                    </div>
+                </div>
+                <!-- Pet Card 2 -->
+                <div class="pet-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3" alt="Luna"
+                        class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-dark dark:text-white">Luna</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-2">1 year old • Domestic Shorthair</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Playful, affectionate, loves cuddles</p>
+                        <a href="pet-details.php?id=2"
+                            class="bg-primary hover:bg-secondary text-white font-bold py-2 px-4 rounded-full transition duration-300 inline-block">
+                            Meet Luna
+                        </a>
+                    </div>
+                </div>
+                <!-- Pet Card 3 -->
+                <div class="pet-card bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-4.0.3" alt="Rocky"
+                        class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-dark dark:text-white">Rocky</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-2">3 years old • German Shepherd</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Loyal, protective, great with kids</p>
+                        <a href="pet-details.php?id=3"
+                            class="bg-primary hover:bg-secondary text-white font-bold py-2 px-4 rounded-full transition duration-300 inline-block">
+                            Meet Rocky
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Paws & Hearts</h3>
+                    <p class="text-gray-300">Making the world a better place for pets, one adoption at a time.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-primary">Home</a></li>
+                        <li><a href="pets.html" class="text-gray-300 hover:text-primary">Pets</a></li>
+                        <li><a href="quiz.html" class="text-gray-300 hover:text-primary">Quiz</a></li>
+                        <li><a href="donate.php" class="text-gray-300 hover:text-primary">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+                    <p class="text-gray-300">123 Pet Street, Animal City</p>
+                    <p class="text-gray-300">Phone: 7976650215</p>
+                    <p class="text-gray-300">Email: yugshrimali82@gmail.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 Paws & Hearts. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const html = document.documentElement;
+
+        // Check system preference
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            html.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        }
+
+        // Listen for system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (e.matches) {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobile Menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

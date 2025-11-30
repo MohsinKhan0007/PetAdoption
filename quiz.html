@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Match Quiz - Paws & Hearts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d50c4',
+                        secondary: '#1325cf',
+                        accent: '#FFB703',
+                        dark: '#023047',
+                        light: '#FB8500',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        .quiz-card {
+            transition: transform 0.3s ease;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .option-card {
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-card.selected {
+            border-color: #8ECAE6;
+            background-color: rgba(142, 202, 230, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navbar -->
+    <nav class="bg-white dark:bg-gray-800 shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-paw text-2xl text-primary mr-2"></i>
+                        <span class="text-xl font-bold text-dark dark:text-white">Paws & Hearts</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Home</a>
+                    <a href="pets.html"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Browse Pets</a>
+                    <a href="quiz.html"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Quiz</a>
+                    <a href="donate.php"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">Donate</a>
+                    <button id="theme-toggle"
+                        class="text-dark dark:text-white hover:text-primary dark:hover:text-primary">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-dark dark:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Home</a>
+                <a href="pets.html"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Browse
+                    Pets</a>
+                <a href="quiz.html"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Quiz</a>
+                <a href="donate.php"
+                    class="block px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">Donate</a>
+                <button id="theme-toggle-mobile"
+                    class="block w-full text-left px-3 py-2 text-dark dark:text-white hover:text-primary dark:hover:text-primary">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                    Toggle Theme
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quiz Section -->
+    <section class="pt-20 pb-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-dark dark:text-white mb-4">Find Your Perfect Pet Match</h1>
+                <p class="text-lg text-gray-600 dark:text-gray-300">Answer a few questions to discover which pet would
+                    be the best fit for your lifestyle.</p>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8">
+                <div id="quiz-container">
+                    <!-- Question 1 -->
+                    <div class="quiz-card mb-8">
+                        <h3 class="text-xl font-semibold text-dark dark:text-white mb-4">1. What's your living
+                            situation?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-home text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">House with Yard</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Plenty of space for pets to roam</p>
+                            </div>
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-building text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Apartment</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Limited indoor space</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="quiz-card mb-8">
+                        <h3 class="text-xl font-semibold text-dark dark:text-white mb-4">2. How active is your
+                            lifestyle?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-running text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Very Active</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Daily exercise and outdoor
+                                    activities</p>
+                            </div>
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-walking text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Moderately Active</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Regular walks and playtime</p>
+                            </div>
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-couch text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Relaxed</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Prefer indoor activities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="quiz-card mb-8">
+                        <h3 class="text-xl font-semibold text-dark dark:text-white mb-4">3. How much time can you
+                            dedicate to pet care?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-clock text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Plenty of Time</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Can provide constant attention</p>
+                            </div>
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-calendar text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Regular Schedule</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Consistent daily routine</p>
+                            </div>
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-briefcase text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Limited Time</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Busy schedule, need low-maintenance
+                                    pet</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="quiz-card mb-8">
+                        <h3 class="text-xl font-semibold text-dark dark:text-white mb-4">4. What's your experience with
+                            pets?</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-star text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Experienced</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Have owned pets before</p>
+                            </div>
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-graduation-cap text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">Some Experience</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">Basic knowledge of pet care</p>
+                            </div>
+                            <div
+                                class="option-card p-4 border-2 border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer">
+                                <i class="fas fa-seedling text-2xl text-primary mb-2"></i>
+                                <h4 class="font-medium text-dark dark:text-white">First Time</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">New to pet ownership</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button id="submit-quiz"
+                            class="bg-primary hover:bg-secondary text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                            Find My Perfect Match
+                            <i class="fas fa-paw ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section (Hidden by default) -->
+                <div id="results-container" class="hidden">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-dark dark:text-white mb-4">Your Perfect Match!</h2>
+                        <p class="text-lg text-gray-600 dark:text-gray-300">Based on your answers, we recommend:</p>
+                    </div>
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-6">
+                        <div class="flex flex-col md:flex-row items-center gap-6">
+                            <img id="result-image" src="" alt="Recommended pet"
+                                class="w-48 h-48 object-cover rounded-lg">
+                            <div class="text-center md:text-left">
+                                <h3 id="result-name" class="text-xl font-bold text-dark dark:text-white mb-2"></h3>
+                                <p id="result-description" class="text-gray-600 dark:text-gray-300 mb-4"></p>
+                                <a href="pets.html"
+                                    class="bg-primary hover:bg-secondary text-white font-bold py-2 px-6 rounded-full transition duration-300 inline-block">
+                                    Meet Your Match
+                                    <i class="fas fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Paws & Hearts</h3>
+                    <p class="text-gray-300">Making the world a better place for pets, one adoption at a time.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-primary">Home</a></li>
+                        <li><a href="pets.html" class="text-gray-300 hover:text-primary">Pets</a></li>
+                        <li><a href="quiz.html" class="text-gray-300 hover:text-primary">Quiz</a></li>
+                        <li><a href="donate.php" class="text-gray-300 hover:text-primary">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+                    <p class="text-gray-300">123 Pet Street, Animal City</p>
+                    <p class="text-gray-300">Phone: 7976650215</p>
+                    <p class="text-gray-300">Email: yugshrimali82@gmail.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 Paws & Hearts. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const html = document.documentElement;
+
+        // Set default theme to dark
+        if (!localStorage.getItem('theme')) {
+            html.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        } else if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('dark');
+        }
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobile Menu
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Quiz Functionality
+        const optionCards = document.querySelectorAll('.option-card');
+        const submitButton = document.getElementById('submit-quiz');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+
+        optionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove selected class from all cards in the same question
+                const questionCards = card.parentElement.querySelectorAll('.option-card');
+                questionCards.forEach(c => c.classList.remove('selected'));
+
+                // Add selected class to clicked card
+                card.classList.add('selected');
+            });
+        });
+
+        submitButton.addEventListener('click', () => {
+            // Get selected options
+            const selectedOptions = document.querySelectorAll('.option-card.selected');
+
+            if (selectedOptions.length < 4) {
+                alert('Please answer all questions before submitting.');
+                return;
+            }
+
+            // Get the selected answers
+            const livingSituation = selectedOptions[0].querySelector('h4').textContent;
+            const activityLevel = selectedOptions[1].querySelector('h4').textContent;
+            const timeAvailable = selectedOptions[2].querySelector('h4').textContent;
+            const experience = selectedOptions[3].querySelector('h4').textContent;
+
+            // Determine the best pet type based on answers
+            let petType = '';
+            let petImage = '';
+            let petDescription = '';
+
+            if (livingSituation === 'Apartment' && activityLevel === 'Relaxed') {
+                petType = 'Cat';
+                petImage = 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80';
+                petDescription = 'A cat would be perfect for your lifestyle! They are independent, low-maintenance, and adapt well to apartment living. Cats are great companions for relaxed lifestyles and don\'t require constant attention.';
+            } else if (activityLevel === 'Very Active' && livingSituation === 'House with Yard') {
+                petType = 'Dog';
+                petImage = 'https://images.unsplash.com/photo-1601979031925-424e637b09b6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80';
+                petDescription = 'A dog would be an excellent match for you! With your active lifestyle and space, a dog would thrive in your care. They are loyal, energetic, and make great companions for outdoor activities.';
+            } else if (timeAvailable === 'Limited Time' && livingSituation === 'Apartment') {
+                petType = 'Small Pet';
+                petImage = 'https://images.unsplash.com/photo-1551029506-0807df4e2031?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80';
+                petDescription = 'A small pet like a hamster, guinea pig, or rabbit would be ideal for your situation. They require less space and time commitment while still providing companionship.';
+            } else {
+                petType = 'Cat or Small Dog';
+                petImage = 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80';
+                petDescription = 'Based on your answers, either a cat or a small dog would be a good fit. Both can adapt well to your living situation and lifestyle. Consider your preference for activity level and interaction when making your final choice.';
+            }
+
+            // Hide quiz and show results
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+
+            // Set result content
+            document.getElementById('result-image').src = petImage;
+            document.getElementById('result-name').textContent = petType;
+            document.getElementById('result-description').textContent = petDescription;
+        });
+    </script>
+</body>
+
+</html>
